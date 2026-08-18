@@ -1,0 +1,3 @@
+/* main.c - Source to HTML Converter */
+#include "source2html.h"
+int main(int argc,char *argv[]){FILE *sfp,*dfp;char dest[512];ParserEvent *event;if(argc!=2){printf("Usage: ./source2html <source.c>\n");return 0;}sfp=fopen(argv[1],"r");if(!sfp){printf("Error opening source file\n");return 0;}snprintf(dest,sizeof(dest),"%s.html",argv[1]);dfp=fopen(dest,"w");if(!dfp){printf("Error creating destination file\n");fclose(sfp);return 0;}html_begin(dfp);while((event=get_parser_event(sfp))!=NULL){source_to_html(dfp,event);if(event->type==EVENT_EOF)break;}html_end(dfp);fclose(sfp);fclose(dfp);printf("HTML file generated successfully: %s\n",dest);return 0;}
